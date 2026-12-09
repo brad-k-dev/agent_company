@@ -72,6 +72,8 @@ Claude Code 플러그인이다. 한 번 설치하면 어느 폴더에서나 쓴�
 /agent-company:team-qa 다시 검증해 --project memo-ios
 ```
 
+`company`와 `team-*`는 Claude가 대화 중에 직접 호출할 수도 있다("기획팀이랑 디자인팀 돌려"처럼 말로 지시). `release`만 사용자가 직접 실행한다.
+
 결과는 그 폴더의 `output/<slug>/`에 쌓인다. 중간에 끊기면 `company`를 같은 지시로 다시 실행한다 — 끝난 팀은 건너뛴다.
 
 `release`는 스토어 문구·빌드 설정·직접 할 일 목록(`06-release.md`)까지만 만든다.

@@ -2,7 +2,6 @@
 name: team-dev
 description: 개발 팀 리더에게 직접 지시한다. 리더가 팀원에게 일을 배분하고 결과를 종합한다.
 argument-hint: "<지시> [--project <slug>]"
-disable-model-invocation: true
 ---
 
 # 개발 팀 호출
