@@ -2,7 +2,6 @@
 name: company
 description: CEO 지시 한 줄로 AI 회사(리서치→기획→디자인→개발→QA)를 가동한다. 배포 준비는 끝난 뒤 /agent-company:release로 사용자가 직접 시작한다. 각 팀은 리더와 팀원이 모두 별도 에이전트로 일하고, 결과물을 다음 팀에 자동으로 넘긴다.
 argument-hint: "<지시> 예: 메모 iOS앱을 만들어"
-disable-model-invocation: true
 ---
 
 # AI 회사 — CEO 지시 처리
