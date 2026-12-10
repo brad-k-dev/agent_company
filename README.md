@@ -10,6 +10,8 @@ research → planning → design → development → QA, and optionally release 
 
 > Outputs follow the language of your instruction — give it in English and the documents come out in English.
 
+Design finds a concept for each project from the research and plan, prepares a real sample screen, and agrees on it with planning before building the design. If they cannot agree, you choose between both teams' samples. Development follows the design and can ask design for more assets. Images are made with no external account or paid service; AI image generation is used only if your instruction names a tool.
+
 ### Install
 
 ```
@@ -35,7 +37,7 @@ Results go to `output/<slug>/` in that folder. If a run stops midway, run `compa
 
 ### Safety
 
-Agents read web content, and some (dev, QA, ops) have Bash and file-write access.
+Agents read web content, and some (dev, QA, ops, UI design) have Bash and file-write access. UI design may install free open-source image tools into the project's workspace.
 There is no extra sandbox; it relies on **Claude Code permission prompts**.
 Auto-approving all permissions removes that protection, so use the default mode for untrusted topics.
 
@@ -49,6 +51,8 @@ MIT
 
 CEO 한 줄 지시로 리서치 → 기획 → 디자인 → 개발 → QA를 끝내고, 원하면 배포 준비까지 하는 Claude Code 스킬.
 6개 팀, 팀마다 리더 1 + 팀원 2. 18명 모두 별도 서브에이전트이고 각자 페르소나가 있다.
+
+디자인팀은 리서치와 기획에서 프로젝트마다 컨셉을 찾고, 실제 화면 샘플을 만들어 기획팀과 합의한 뒤 디자인을 구현한다. 합의가 안 되면 CEO가 양쪽 샘플을 보고 정한다. 개발팀은 디자인에 맞춰 개발하고, 에셋이 더 필요하면 디자인팀에 요청한다. 이미지는 외부 계정이나 유료 서비스 없이 만들며, AI 이미지 생성은 지시에 도구를 명시했을 때만 쓴다.
 
 ## 설치
 
@@ -81,7 +85,7 @@ Claude Code 플러그인이다. 한 번 설치하면 어느 폴더에서나 쓴�
 
 ## 안전
 
-에이전트는 웹에서 가져온 내용을 읽고, 일부(개발·QA·운영)는 Bash와 파일 쓰기 권한을 가진다.
+에이전트는 웹에서 가져온 내용을 읽고, 일부(개발·QA·운영·UI 디자인)는 Bash와 파일 쓰기 권한을 가진다. UI 디자이너는 이미지 제작에 필요한 무료 오픈소스 도구를 작업 공간에 설치할 수 있다.
 경로·명령을 막는 별도 장치는 두지 않고 **Claude Code 권한 확인**에 맡긴다.
 권한을 전부 자동 승인하는 모드로 돌리면 이 보호가 사라지므로, 신뢰하지 않는 주제는 기본 모드로 실행한다.
 

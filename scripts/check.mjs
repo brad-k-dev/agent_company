@@ -49,5 +49,15 @@ else if (entry.version !== plugin.version) errors.push(`버전 불일치: plugin
 // 에이전트는 플러그인 접두사로 불린다 — 접두사가 바뀌면 team-run.md도 바뀌어야 한다
 if (!readFileSync('skills/company/team-run.md', 'utf8').includes(`${plugin.name}:<TEAM>-lead`)) errors.push(`team-run.md가 ${plugin.name}: 접두사를 쓰지 않는다`);
 
+// team-run.md가 이 글자로 컨셉 합의와 에셋 요청의 상태를 읽는다
+const has = (file, kw) => readFileSync(file, 'utf8').includes(kw) || errors.push(`${file}: '${kw}' 없음`);
+for (const kw of ['SAMPLE-OK', 'REVISION:', 'CONCEPT: FINAL']) { has('skills/company/team-run.md', kw); has(`${AGENTS}/design-lead.md`, kw); }
+for (const kw of ['REVIEW: AGREE', 'REVIEW: CHANGE', 'CONCEPT: FINAL', 'PLANNING-SAMPLE:']) has(`${AGENTS}/planning-lead.md`, kw);
+for (const kw of ['CEO-DECISION:', 'FINAL-SAMPLE:']) { has('skills/company/team-run.md', kw); has(`${AGENTS}/design-lead.md`, kw); }
+has('skills/company/team-run.md', 'PLANNING-SAMPLE:');
+for (const f of ['skills/company/team-run.md', `${AGENTS}/dev-lead.md`]) has(f, 'ASSET_REQUEST');
+// 공개 플러그인이라 특정 환경의 MCP 도구에 기대지 않는다
+for (const n of names) if (/mcp__/.test(readFileSync(`${AGENTS}/${n}.md`, 'utf8').match(/^tools: (.+)$/m)?.[1] ?? '')) errors.push(`${n}: tools에 특정 MCP 도구가 있다`);
+
 if (errors.length) { console.error(errors.join('\n')); process.exit(1); }
 console.log(`OK — 에이전트 ${names.size}명, 팀 ${TEAMS.length}개`);
