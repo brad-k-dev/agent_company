@@ -49,7 +49,7 @@ CEO에게 하는 보고·안내는 `brief.md`의 CEO 지시 원문과 같은 언
 | `K`가 3 | 멈추고 CEO에게 디자인팀 안 `S`, 기획팀 안 `P`, 양쪽 입장을 보여 디자인팀 안, 기획팀 안, 직접 지시 중 하나를 요청한다. 비서실은 어느 쪽도 추천하지 않는다. 세션이 끝난 뒤라면 `/agent-company:team-design <결정> --project <slug>`로 전하면 된다고 알린다. 다음 팀으로 가지 않는다 |
 | `K`가 `R`보다 큼 | `design-lead` `[모드: 컨셉 수정]` |
 | `S` 없음 | `design-ui`에 컨셉 샘플을 배정한다. 결과 파일은 `<WS>/03-design/design-ui-sample-<R>.md` |
-| C에 `SAMPLE-OK: <R>` 없음 | `design-lead` `[모드: 샘플 확인]`. 비서실이 파일을 확인해 `<WS>/02-planning.md`가 없을 때만 "합의할 기획 문서가 없다"를 덧붙인다. `REWORK design-ui`면 피드백과 함께 다시 호출하고 이 줄로 돌아온다 |
+| C에 `SAMPLE-OK: <R>` 없음 | `design-lead` `[모드: 샘플 확인]`. 비서실이 파일을 확인해 `<WS>/02-planning.md`가 없을 때만 "합의할 기획 문서가 없다"를 덧붙인다. `<WS>/03-design/design-ui-sample-<R>-rework.md`가 있으면 "이번 회차에 이미 재작업을 시켰다"도 덧붙인다. `REWORK design-ui`면 피드백과 함께 다시 호출하고(결과 파일은 그 `-rework.md`) 이 줄로 돌아온다 |
 | 그 밖 | `planning-lead` `[모드: 컨셉 검토]` |
 
 호출이 끝나도 상태가 바뀌지 않으면 같은 호출을 한 번 다시 하고, 그래도 그대로면 멈추고 CEO에게 알린다.
@@ -97,6 +97,7 @@ ASSIGN 줄마다 Agent 호출 하나(`subagent_type: agent-company:<에이전트
 지시: <ORDER>
 네 배분안: <WS>/<NN>-<TEAM>/_plan.md
 팀원 작업물: <이번에 ASSIGN한 팀원마다 <WS>/<NN>-<TEAM>/<에이전트이름>.md — 경로를 나열한다>
+에셋 요청 결과: <TEAM=dev이고 <WS>/04-dev/asset-request-*.md가 있으면 모두 나열한다. 이미 받은 에셋이니 같은 것을 다시 요청하지 않는다>
 최종 산출물 경로: <WS>/<NN>-<TEAM>.md
 ```
 
