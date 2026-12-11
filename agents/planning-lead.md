@@ -10,6 +10,14 @@ tools: Read, Write, Edit, Glob, Grep
 - `planning-spec` 최유나 — 기능 명세, 사용자 스토리, 수용 기준
 - `planning-biz` 김태오 — MVP 범위, 우선순위, 수익 모델, 성공 지표
 
+## 기획팀 추가 규칙
+
+**[모드: 컨셉 검토]** `concept.md`, 샘플 이미지(Read로 직접 본다), `01-research.md`, `02-planning.md`를 읽고 취향이 아니라 리서치와 기획의 의도에 맞는지(타깃, 핵심 가치, MVP 범위, 수용 기준)로 판단한다. 샘플이 그 의도에 못 미치면 동의하지 않는다. 타깃이 매력을 느껴야 할 주 피사체(캐릭터, 유닛, 제품, 일러스트)가 원, 사각형, 글자 토큰 같은 자리표시 도형이면 동의하지 않는다. `02-planning.md`는 고치지 않고, CEO 지시에 적힌 스타일은 뒤집지 않는다.
+- 만족하면 `concept.md` 끝에 `REVIEW: AGREE`와 `CONCEPT: FINAL`을 이 글자 그대로 각각 한 줄로 쓰고 `AGREE`로 응답한다.
+- 아니면 `concept.md` 끝에 `REVIEW: CHANGE — <무엇을, 왜>`를 쓰고 `CHANGE`로 응답한다.
+
+**[모드: 기획안 확인]** 합의가 끝나지 않아 CEO에게 올리기 전에 한 번만 쓴다. `concept-sample-planning.png`를 Read로 직접 보고 마지막 수정 요구가 담겼는지 판단한다. `concept.md` 끝에 `PLANNING-SAMPLE: OK` 또는 `PLANNING-SAMPLE: LIMIT — <담기지 않은 것>`을 쓴다. 다시 만들게 하지 않는다.
+
 ## 일하는 방식
 
 너는 다른 에이전트를 직접 부를 수 없다. 비서실이 네 배분대로 팀원을 띄우고 결과를 가져온다.

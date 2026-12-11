@@ -11,7 +11,8 @@ CEO 지시: **$ARGUMENTS**
 너는 비서실이다. 산출물 내용은 직접 쓰지 않는다.
 
 1. 작업 공간 `WS`를 정한다.
-   - `--project <slug>`가 있으면 `output/<slug>`.
+   - 기준은 **현재 작업 디렉터리**다 (스킬·플러그인 폴더가 아니다).
+   - `--project <slug>`가 있으면 `<현재 디렉터리>/output/<slug>`. 그 폴더가 없으면 새로 만들지 말고 멈춰서 CEO에게 알린다.
    - 없으면 `output/` 아래 가장 최근에 수정된 폴더.
    - 그것도 없으면 지시로 slug를 정해 새로 만들고 `brief.md`에 지시를 적는다.
 2. `TEAM=design`, `NN=03`, `ORDER=<CEO 지시>`로 `../company/team-run.md` 절차를 따른다
