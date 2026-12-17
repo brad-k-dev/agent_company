@@ -103,7 +103,7 @@ CEO 지시 ─▶ [리더: 계획]  ──ASSIGN 목록──▶ 비서실
 
 ```
 output/<slug>/
-  brief.md                 CEO 지시
+  brief.md                 CEO 지시 (+ `## 추가 지시`: 이후 CEO 지시·결정 원문, 나중 것이 우선)
   01-research/<에이전트>.md  팀원 작업물 (팀 내부)
   01-research.md           리더 최종 산출물 (다음 팀 입력)
   03-design/concept.md     컨셉과 합의 기록
