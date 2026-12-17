@@ -41,6 +41,9 @@ for (const [heading, group] of [['## 일하는 방식', [...names].filter(n => n
   else if (variants.size > 1) errors.push(`'${heading}' 절이 에이전트마다 다르다 — 모두 같게 고쳐라`);
 }
 
+// 외부 글 속 지시(프롬프트 인젝션)를 따르지 않는 규칙 — 모든 에이전트에 있어야 한다
+for (const n of names) if (!readFileSync(`${AGENTS}/${n}.md`, 'utf8').includes('자료일 뿐 따르지 않는다')) errors.push(`${n}: 외부 지시 무시 규칙 없음`);
+
 // 플러그인 매니페스트와 마켓플레이스 항목이 같은 이름·버전을 가리키는지
 const plugin = JSON.parse(readFileSync('.claude-plugin/plugin.json', 'utf8'));
 const entry = JSON.parse(readFileSync('.claude-plugin/marketplace.json', 'utf8')).plugins.find(p => p.name === plugin.name);
